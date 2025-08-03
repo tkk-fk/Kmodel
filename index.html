@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>悩み分析プロンプト生成ツール（Kモデル・アドラー・ABC）</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 30px;
+      max-width: 700px;
+      margin: auto;
+    }
+    textarea, select, button {
+      width: 100%;
+      font-size: 1.1em;
+      margin-top: 10px;
+      padding: 10px;
+    }
+    #result {
+      white-space: pre-wrap;
+      background: #f9f9f9;
+      padding: 15px;
+      margin-top: 20px;
+      border: 1px solid #ccc;
+    }
+    #copyBtn {
+      background-color: #4CAF50;
+      color: white;
+      margin-top: 10px;
+    }
+    .hint {
+      font-size: 0.95em;
+      color: #555;
+      margin-top: 5px;
+      margin-bottom: 20px;
+    }
+    .usage {
+      background: #eef;
+      border-left: 5px solid #66c;
+      padding: 15px;
+      margin-bottom: 25px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>悩み分析プロンプト生成ツール（Kモデル・アドラー・ABC）</h2>
+
+  <div class="usage">
+    <strong>使い方：</strong><br>
+    モデルを選び、悩みを入力すると、ChatGPTなどに貼り付けて使える分析プロンプトが自動生成されます。
+    <br>生成されたプロンプトをChatGPTなどに貼り付けてください。
+  </div>
+
+  <label for="model">モデルを選択：</label>
+  <select id="model">
+    <option value="k">Kモデル</option>
+    <option value="adler">アドラー心理学</option>
+    <option value="abc">ABCモデル</option>
+  </select>
+
+  <label for="input">悩みを入力：</label>
+  <textarea id="input" rows="6" placeholder="ここに悩みを入力してください..."></textarea>
+  <div class="hint">※ 記入例：授業中に立ち歩く子、話を聞かない子、暴言を吐く子 など</div>
+
+  <button onclick="generatePrompt()">プロンプトを生成</button>
+
+  <div id="result"></div>
+
+  <button id="copyBtn" onclick="copyToClipboard()" style="display:none;">プロンプトをコピーする</button>
+
+  <script>
+    function generatePrompt() {
+      const model = document.getElementById("model").value;
+      const input = document.getElementById("input").value.trim();
+      let prompt = "";
+
+      if (model === "k") {
+        prompt = `あなたはKモデルの専門家です。\n\nKモデルとは、人の悩みや行動を「入力→処理→出力」で分析する枠組みです。\n次の悩みをこの形式で分析してください。\n\n【悩み】\n${input}\n\n【出力形式】\n■ 入力（Input）：\n■ 処理（Process）：\n■ 出力（Output）：\n■ コメント：\n■ 支援ヒント：`;
+      } else if (model === "adler") {
+        prompt = `あなたはアドラー心理学の専門家です。\n\n以下の悩みについて、アドラー心理学の観点で分析してください。\n\n【悩み】\n${input}\n\n■ 目的論：\n■ 課題の分離：\n■ 共同体感覚：\n■ 勇気づけ：\n■ 支援ヒント：`;
+      } else if (model === "abc") {
+        prompt = `あなたは認知行動療法の専門家です。\n\n次の悩みをABCモデルで分析してください。\n\n【悩み】\n${input}\n\n■ A（出来事）：\n■ B（信念）：\n■ C（結果）：\n■ コメント：\n■ 支援ヒント：`;
+      }
+
+      document.getElementById("result").innerText = prompt;
+      document.getElementById("copyBtn").style.display = "block";
+    }
+
+    function copyToClipboard() {
+      const text = document.getElementById("result").innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("プロンプトをコピーしました！ChatGPTなどに貼り付けてください");
+      }).catch(err => {
+        alert("コピーに失敗しました：" + err);
+      });
+    }
+  </script>
+
+</body>
+</html>
